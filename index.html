@@ -14,18 +14,22 @@
 <div id="loader" class="hidden">
   <h1>Panorama View</h1>
   <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
-  <span id="loader-status">Loading Panorama...</span>
-  <button id="loader-back-btn">Back to Selection</button>
+  <span id="loader-status" data-i18n="loading">Loading Panorama...</span>
+  <button id="loader-back-btn" data-i18n="backToSelection">Back to Selection</button>
 </div>
 
 <!-- ── Start Screen (Project Selection) ──────────────────────────── -->
 <div id="upload-screen">
+  <div id="lang-switch">
+    <button type="button" data-lang="de">DE</button>
+    <button type="button" data-lang="en">EN</button>
+  </div>
   <h1>Panorama View</h1>
-  <p class="subtitle">Select a project</p>
+  <p class="subtitle" data-i18n="selectProject">Select a project</p>
   <p class="nav-hint">
-    <span>Desktop: Drag to look around, wheel to zoom</span>
-    <span>Mobile: Drag to look around, pinch to zoom</span>
-    <span>VR headset: Stick to turn, right stick to zoom, trigger for next/previous</span>
+    <span data-i18n="hintDesktop">Desktop: Drag to look around, wheel to zoom</span>
+    <span data-i18n="hintMobile">Mobile: Drag to look around, pinch to zoom</span>
+    <span data-i18n="hintVR">VR headset: Stick to turn, right stick to zoom, trigger for next/previous</span>
   </p>
   
   <div class="room-grid" id="room-grid">
@@ -35,70 +39,70 @@
   <div class="divider-small"></div>
   
   <div id="drop-zone" class="room-card">
-    <span class="room-category">Own panorama</span>
-    <span class="room-name">Click or drop 360° image</span>
+    <span class="room-category" data-i18n="ownPanorama">Own panorama</span>
+    <span class="room-name" data-i18n="dropImage">Click or drop 360° image</span>
   </div>
-  <input type="file" id="file-input" accept="image/*" />
+  <input type="file" id="file-input" accept="image/*,.webp" />
 
   <div class="divider-small"></div>
 
   <iframe src="https://view.cas-3d.de/pano.php?id=5fc1534f0090df6435d4c2836fc659ee23912991257c0df1" style="width:min(600px,92vw);height:auto;aspect-ratio:16/9;border:0;border-radius:0;background:#fff" title="Teufelsberg, Berlin" allow="fullscreen; xr-spatial-tracking" loading="lazy"></iframe>
 
-  <p class="iframe-note">Dieses Beispiel zeigt, wie mithilfe eines iFrames das 360°-Panorama auf einer beliebigen Webseite dargestellt werden kann.</p>
+  <p class="iframe-note" data-i18n="iframeNote">This example shows how the 360° panorama can be displayed on any website using an iframe.</p>
 </div>
 
 <!-- ── Left Side Floating Text Menu ───────────────────────────── -->
 <div id="pano-menu-left" class="hidden">
   <div class="menu-title" id="menu-project-title">Project</div>
   <div id="pano-links-container"></div>
-  <button class="menu-back-btn" id="menu-back-to-projects">&larr; Switch Project</button>
+  <button class="menu-back-btn" id="menu-back-to-projects" data-i18n="switchProject">&larr; Switch Project</button>
 </div>
 
 <!-- ── Settings Overlay (Pause / ESC) ─────────────────────────── -->
 <div id="overlay" class="hidden">
   <h2 id="overlay-title">Panorama View</h2>
   <div class="controls-hint" id="desktop-hint">
-    <span class="key">Mouse</span><span>Look Around</span>
-    <span class="key">Wheel / Pinch</span><span>Zoom</span>
-    <span class="key">ESC</span><span>Pause / Settings</span>
+    <span class="key" data-i18n="mouse">Mouse</span><span data-i18n="lookAround">Look Around</span>
+    <span class="key" data-i18n="wheelPinch">Wheel / Pinch</span><span data-i18n="zoom">Zoom</span>
+    <span class="key">ESC</span><span data-i18n="pauseSettings">Pause / Settings</span>
   </div>
   <div class="divider"></div>
   <div class="settings-grid">
-    <label for="brightness-slider">Brightness</label>
+    <label for="brightness-slider" data-i18n="brightness">Brightness</label>
     <input type="range" id="brightness-slider" min="0.5" max="3.0" step="0.1" value="1.0" />
     <span id="brightness-value">1.0</span>
 
-    <label for="fov-slider">Field of View (FOV)</label>
+    <label for="fov-slider" data-i18n="fov">Field of View (FOV)</label>
     <input type="range" id="fov-slider" min="15" max="100" step="1" value="75" />
     <span id="fov-value">75°</span>
 
-    <label for="bg-color">Background</label>
+    <label for="bg-color" data-i18n="background">Background</label>
     <input type="color" id="bg-color" value="#ffffff" style="width:50px;height:28px;border:1px solid #bbbbbb;background:none;cursor:pointer;padding:2px" />
     <span></span>
   </div>
   <div class="divider"></div>
   <div class="btn-row">
-    <button class="start-btn" id="start-btn">Resume</button>
-    <button class="new-file-btn" id="new-file-btn">Project Menu</button>
-    <button class="new-file-btn" id="align-btn">Rotate Panorama</button>
+    <button class="start-btn" id="start-btn" data-i18n="resume">Resume</button>
+    <button class="new-file-btn" id="new-file-btn" data-i18n="projectMenu">Project Menu</button>
+    <button class="new-file-btn" id="align-btn" data-i18n="rotatePanorama">Rotate Panorama</button>
   </div>
 </div>
 
 <canvas id="canvas"></canvas>
-<div id="esc-hint">ESC - Pause</div>
-<button id="pause-btn">&#9776; Pause</button>
+<div id="esc-hint" data-i18n="escHint">ESC - Pause</div>
+<button id="pause-btn" data-i18n="pauseBtn">&#9776; Pause</button>
 <div id="align-panel" class="hidden">
-  <div class="menu-title">Rotate Panorama (vertical axis)</div>
-  <div class="align-hint">Image at screen center = start view</div>
+  <div class="menu-title" data-i18n="rotateTitle">Rotate Panorama (vertical axis)</div>
+  <div class="align-hint" data-i18n="rotateHint">Image at screen center = start view</div>
   <div class="align-row">
     <input type="range" id="yaw-slider" min="-180" max="180" step="0.5" value="0" />
     <span id="yaw-value">0°</span>
   </div>
   <input type="text" id="yaw-code" readonly />
   <div class="align-row">
-    <button class="scroll-link" id="yaw-reset">Reset</button>
-    <button class="scroll-link" id="yaw-copy">Copy</button>
-    <button class="scroll-link" id="yaw-close">Close</button>
+    <button class="scroll-link" id="yaw-reset" data-i18n="reset">Reset</button>
+    <button class="scroll-link" id="yaw-copy" data-i18n="copy">Copy</button>
+    <button class="scroll-link" id="yaw-close" data-i18n="close">Close</button>
   </div>
 </div>
 

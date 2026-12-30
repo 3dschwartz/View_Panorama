@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { VRButton } from 'three/addons/webxr/VRButton.js';
 import { renderer, camera, vrDolly, state, SPHERE_RADIUS } from './core.js';
+import { t } from './i18n.js';
 
 document.querySelector('.btn-row').appendChild(VRButton.createButton(renderer));
 
@@ -51,7 +52,7 @@ function updateVRMenu(lines) {
     hud.ctx.lineWidth = 4;
     hud.ctx.strokeRect(2, 2, hud.canvasEl.width - 4, hud.canvasEl.height - 4);
     hud.ctx.font = 'bold 26px Arial, sans-serif';
-    hud.ctx.fillText('MENU  [A/B]', 18, 42);
+    hud.ctx.fillText(t('vrMenu'), 18, 42);
   } else {
     hud.ctx.font = '22px Arial, sans-serif';
     lines.forEach((line, i) => hud.ctx.fillText(line.toUpperCase(), 20, 34 + i * 29));
@@ -60,7 +61,7 @@ function updateVRMenu(lines) {
     hud.ctx.lineWidth = 3;
     hud.ctx.strokeRect(340, 8, 162, 36);
     hud.ctx.font = 'bold 20px Arial, sans-serif';
-    hud.ctx.fillText('[A/B] HIDE', 354, 33);
+    hud.ctx.fillText(t('vrHide'), 354, 33);
   }
   hud.tex.needsUpdate = true;
 }
@@ -144,15 +145,15 @@ export function updateVR(dt, stepPanorama) {
   const lines = [
     project ? project.name : 'PANORAMA VIEW',
     '-------------------',
-    'Stick L/R: Turn',
-    'R-Stick Up/Down: Zoom ' + vrZoom.toFixed(1) + 'x'
+    t('vrTurn'),
+    t('vrZoom') + ' ' + vrZoom.toFixed(1) + 'x'
   ];
   if (project) {
-    lines.push('Trigger R/L: Next / Prev');
+    lines.push(t('vrTrigger'));
     project.panoramas.forEach(p => {
       lines.push((p.file === state.activePanoFile ? '> ' : '  ') + p.name);
     });
   }
-  if (state.panoLoading) lines.push('Loading...');
+  if (state.panoLoading) lines.push(t('vrLoading'));
   updateVRMenu(lines);
 }

@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { $, isTouch, renderer, scene, camera, state } from './core.js';
 import { applyYaw } from './view.js';
+import { t } from './i18n.js';
 
 const loaderEl = $('loader');
 const loaderBackBtn = $('loader-back-btn');
@@ -44,8 +45,8 @@ yawCopy.addEventListener('click', async () => {
   } catch (err) {
     document.execCommand('copy');
   }
-  yawCopy.textContent = 'Copied';
-  setTimeout(() => { yawCopy.textContent = 'Copy'; }, 1200);
+  yawCopy.textContent = t('copied');
+  setTimeout(() => { yawCopy.textContent = t('copy'); }, 1200);
 });
 
 // ── UI Interactions ──────────────────────────────────────────────

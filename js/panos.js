@@ -4,6 +4,7 @@ import { DATA_URL, PROJECTS } from './config.js';
 import { applyYaw } from './view.js';
 import { resetVRView } from './vr.js';
 import { showStartScreen } from './ui.js';
+import { t } from './i18n.js';
 
 const loaderEl = $('loader');
 const loaderBackBtn = $('loader-back-btn');
@@ -29,7 +30,7 @@ function buildProjectGrid() {
     const card = document.createElement('div');
     card.className = 'room-card';
     card.innerHTML = `
-      <span class="room-category">Project</span>
+      <span class="room-category" data-i18n="project">${t('project')}</span>
       <span class="room-name">${proj.name}</span>
     `;
     card.addEventListener('click', () => selectProject(proj));
@@ -80,11 +81,18 @@ function loadPanorama(url, displayName) {
   loaderEl.classList.remove('hidden');
   loaderBackBtn.style.display = 'none';
   progressBar.style.width = '30%';
-  statusText.textContent = 'Loading Panorama...';
+  statusText.textContent = t('loading');
 
-  textureLoader.load(
-    // eigene Uploads sind blob:-URLs, Projektfotos kommen aus dem Daten-Repo
-    url.startsWith('blob:') ? url : DATA_URL + url,
+  // eigene Uploads sind blob:-URLs, Projektfotos kommen aus dem Daten-Repo
+  const isBlob = url.startsWith('blob:');
+  // Fehlt die Projektdatei, wird das andere Format versucht (.jpg <-> .webp)
+  const alt = isBlob ? null
+    : /\.jpe?g$/i.test(url) ? url.replace(/\.jpe?g$/i, '.webp')
+    : /\.webp$/i.test(url) ? url.replace(/\.webp$/i, '.jpg')
+    : null;
+
+  const load = (src, fallback) => textureLoader.load(
+    src,
     (texture) => {
       state.panoLoading = false;
       texture.colorSpace = THREE.SRGBColorSpace;
@@ -114,13 +122,16 @@ function loadPanorama(url, displayName) {
       }
     },
     (err) => {
+      if (fallback) { load(fallback, null); return; }
       state.panoLoading = false;
       console.error('Loading error:', err);
       progressBar.style.width = '0%';
-      statusText.textContent = `File "${url}" could not be loaded. Please check filepath/casing in View_Panorama_Data.`;
+      statusText.textContent = t('loadError').replace('{file}', url);
       loaderBackBtn.style.display = 'inline-block';
     }
   );
+
+  load(isBlob ? url : DATA_URL + url, alt ? DATA_URL + alt : null);
 }
 
 // File Upload
