@@ -84,12 +84,15 @@
 
 #canvas{display:block;position:absolute;inset:0;touch-action:none}
 
-#config-btn{position:absolute;top:14px;right:16px;z-index:30;padding:8px 16px;background:rgba(255,255,255,0.85);border:1px solid #bbbbbb;color:#555555;font-family:inherit;font-size:13px;letter-spacing:0.15em;text-transform:uppercase;cursor:pointer;backdrop-filter:blur(4px)}
-#config-btn:hover{color:#000000;border-color:#000000}
+#view-tools{position:absolute;top:14px;right:16px;z-index:30;display:flex;align-items:center;gap:4px}
+#config-btn{padding:8px 16px;background:transparent;border:0;color:#000000;font-family:inherit;font-size:13px;letter-spacing:0.15em;text-transform:uppercase;cursor:pointer}
+#config-btn:hover{text-decoration:underline}
 
 /* ── Panorama Rotation Tool (vertical axis only) ───────────────── */
 #align-panel{position:absolute;left:50%;bottom:56px;transform:translateX(-50%);z-index:46;width:min(380px,92%);padding:14px 16px;background:rgba(255,255,255,0.92);border:1px solid #bbbbbb;backdrop-filter:blur(4px);display:flex;flex-direction:column;gap:10px}
 #align-panel.hidden{display:none}
+.align-nav{font-size:12px;letter-spacing:0.05em;color:#555555;line-height:1.6;padding-bottom:10px;border-bottom:1px solid #dddddd}
+.align-nav span{display:block}
 .align-hint{font-size:12px;letter-spacing:0.08em;color:#888888;text-transform:uppercase;line-height:1.5}
 .align-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .align-row input[type=range]{flex:1;accent-color:#000000;cursor:pointer}
@@ -100,22 +103,18 @@
 /* VR Button Integration */
 #VRButton {
   position: static !important;
+  width: auto !important;
   background: transparent !important;
-  border: 1px solid #000000 !important;
+  border: 0 !important;
   color: #000000 !important;
+  font-family: inherit !important;
   font-size: 13px !important;
-  letter-spacing: 0.25em !important;
+  letter-spacing: 0.15em !important;
   text-transform: uppercase !important;
-  padding: 10px 32px !important;
+  padding: 8px 16px !important;
   cursor: pointer !important;
   opacity: 1 !important;
-  transition: background 0.2s, color 0.2s;
 }
 #VRButton:hover {
-  background: #000000 !important;
-  color: #ffffff !important;
-}
-#VRButton:disabled {
-  opacity: 0.4 !important;
-  cursor: default !important;
+  text-decoration: underline;
 }

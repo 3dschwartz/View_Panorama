@@ -7,16 +7,18 @@ Fotos: Repo `3dschwartz/View_Panorama_Data` (Branch `main`, Ordner je Projekt).
 |---|---|---|
 | `index.html` | Markup (Loader, Startseite, iFrame, Menüs, Panels), Importmap | Markup, neue Buttons |
 | `css/start.css` | Basis, Loader, Startseite, iFrame | Aussehen Startseite |
-| `css/viewer.css` | Seitenmenü, Pause-Overlay, Konfigurations-Button und -Panel, VR-Button | Aussehen Viewer |
+| `css/viewer.css` | Seitenmenü, Pause-Overlay, Leiste oben rechts (`#view-tools`: VR-Button, Konfiguration), Panel | Aussehen Viewer |
 | `js/i18n.js` | Sprachschalter, alle Texte DE/EN (`data-i18n`, `t()`), Standard Englisch | Texte ändern/ergänzen |
 | `js/config.js` | `DATA_URL`, `PROJECTS` (Dateien, yaw) | Fotos/Projekte ändern |
 | `js/core.js` | Renderer, Szene, Kamera, Kugel, `state`, `$` | Grundaufbau |
 | `js/view.js` | Yaw, `configPath`, FOV, Maus/Touch, `updateCamera` | Steuerung |
-| `js/vr.js` | VR-Button, HUD, VR-Zoom, Controller | VR |
-| `js/ui.js` | Pause-Overlay, Konfiguration (Drehen + Speichern), Startseite anzeigen | UI |
-| `js/panos.js` | Projektkacheln, Seitenmenü (ESC), Laden inkl. Konfiguration, Upload | Laden/Navigation |
+| `js/vr.js` | VR-Button (nur bei VR-Unterstützung), HUD, VR-Zoom, Controller | VR |
+| `js/ui.js` | Pause-Overlay, Konfiguration (Drehen + Speichern), Startseite anzeigen (ESC-Taste) | UI |
+| `js/panos.js` | Projektkacheln, Seitenmenü (ESC-Button öffnet Pause-Overlay), Laden inkl. Konfiguration, Upload | Laden/Navigation |
 | `js/main.js` | Einstieg: Render-Loop, Resize | selten |
 | `karlshorst/`, `teufelsberg/` | Je Panorama `pano_XX.json` (Drehwinkel) | Startansichten |
+
+Navigationshinweise: auf der Startseite (`.nav-hint`) und oben im Konfigurationsfenster (`.align-nav`), Texte `hintDesktop`/`hintMobile`/`hintVR`.
 
 ## Drehwinkel speichern
 1. Projekt und Panorama öffnen, **Konfiguration**, drehen, **Speichern**.

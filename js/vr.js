@@ -3,7 +3,10 @@ import { VRButton } from 'three/addons/webxr/VRButton.js';
 import { renderer, camera, vrDolly, state, SPHERE_RADIUS } from './core.js';
 import { t } from './i18n.js';
 
-document.querySelector('.btn-row').appendChild(VRButton.createButton(renderer));
+// VR-Button oben rechts, nur auf Geräten mit VR-Unterstützung
+navigator.xr?.isSessionSupported('immersive-vr').then((supported) => {
+  if (supported) document.getElementById('view-tools').prepend(VRButton.createButton(renderer));
+}).catch((err) => console.warn('VR check failed:', err));
 
 // ── VR HUD Overlay (oben links, einklappbar) ─────────────────────
 function createHud(w, h, scaleW, opacity) {

@@ -50,7 +50,7 @@
 
   <p class="iframe-note" data-i18n="iframeNote">This example shows how the 360° panorama can be displayed on any website using an iframe.</p>
 
-  <p class="version">Version 1.0.0</p>
+  <p class="version">Version 1.0.2</p>
 </div>
 
 <!-- ── Left Side Floating Text Menu ───────────────────────────── -->
@@ -66,7 +66,7 @@
   <div class="controls-hint" id="desktop-hint">
     <span class="key" data-i18n="mouse">Mouse</span><span data-i18n="lookAround">Look Around</span>
     <span class="key" data-i18n="wheelPinch">Wheel / Pinch</span><span data-i18n="zoom">Zoom</span>
-    <span class="key">ESC</span><span data-i18n="pauseSettings">Pause / Settings</span>
+    <span class="key">ESC</span><span data-i18n="startPage">Start Page</span>
   </div>
   <div class="divider"></div>
   <div class="btn-row">
@@ -76,8 +76,15 @@
 </div>
 
 <canvas id="canvas"></canvas>
-<button type="button" id="config-btn" data-i18n="config">Configuration</button>
+<div id="view-tools">
+  <button type="button" id="config-btn" data-i18n="config">Configuration</button>
+</div>
 <div id="align-panel" class="hidden">
+  <p class="align-nav">
+    <span data-i18n="hintDesktop">Desktop: Drag to look around, wheel to zoom</span>
+    <span data-i18n="hintMobile">Mobile: Drag to look around, pinch to zoom</span>
+    <span data-i18n="hintVR">VR headset: Stick to turn, right stick to zoom, trigger for next/previous</span>
+  </p>
   <div class="menu-title" data-i18n="rotateTitle">Rotate Panorama (vertical axis)</div>
   <div class="align-hint" data-i18n="rotateHint">Image at screen center = start view</div>
   <div class="align-row">
