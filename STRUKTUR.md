@@ -14,7 +14,7 @@ Fotos: Repo `3dschwartz/View_Panorama_Data` (Branch `main`, Ordner je Projekt).
 | `js/view.js` | Yaw, `configPath`, FOV, Maus/Touch, `updateCamera` | Steuerung |
 | `js/vr.js` | VR-Button (nur bei VR-Unterstützung), HUD, VR-Zoom, Controller | VR |
 | `js/ui.js` | Pause-Overlay, Konfiguration (Drehen + Speichern), Startseite anzeigen (ESC-Taste) | UI |
-| `js/panos.js` | Projektkacheln, Seitenmenü (ESC-Button öffnet Pause-Overlay), Laden inkl. Konfiguration, Upload | Laden/Navigation |
+| `js/panos.js` | Projektkacheln, Seitenmenü (ESC-Button führt zur Startseite), Laden inkl. Konfiguration, Upload | Laden/Navigation |
 | `js/main.js` | Einstieg: Render-Loop, Resize | selten |
 | `karlshorst/`, `teufelsberg/` | Je Panorama `pano_XX.json` (Drehwinkel) | Startansichten |
 

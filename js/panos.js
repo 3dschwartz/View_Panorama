@@ -3,7 +3,7 @@ import { $, sphereMat, state } from './core.js';
 import { DATA_URL, PROJECTS } from './config.js';
 import { applyYaw, configPath } from './view.js';
 import { resetVRView } from './vr.js';
-import { showStartScreen, showOverlay } from './ui.js';
+import { showStartScreen } from './ui.js';
 import { t } from './i18n.js';
 
 const loaderEl = $('loader');
@@ -20,7 +20,7 @@ const panoMenuLeft = $('pano-menu-left');
 const menuProjectTitle = $('menu-project-title');
 const panoLinksContainer = $('pano-links-container');
 
-$('menu-esc-btn').addEventListener('click', showOverlay);
+$('menu-esc-btn').addEventListener('click', showStartScreen);
 
 // ── Build Projects Selection Grid ─────────────────────────────────
 function buildProjectGrid() {

@@ -79,17 +79,19 @@ function hideOverlay() {
 startBtn.addEventListener('click', hideOverlay);
 
 window.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') showOverlay();
+  if (e.key === 'Escape') showStartScreen();
 });
 
 newFileBtn.addEventListener('click', showStartScreen);
 
 loaderBackBtn.addEventListener('click', () => {
-  loaderEl.classList.add('hidden');
   showStartScreen();
 });
 
 export function showStartScreen() {
+  state.activePanoFile = null; // laufendes Laden verwerfen
+  state.panoLoading = false;
+  loaderEl.classList.add('hidden');
   alignPanel.classList.add('hidden');
   overlayEl.classList.add('hidden');
   panoMenuLeft.classList.add('hidden');
