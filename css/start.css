@@ -39,6 +39,8 @@ body{background:#ffffff;color:#000000;font-family:Arial,Helvetica,sans-serif;fon
 .scroll-link{background:none;border:none;padding:0;color:#000000;font-family:inherit;font-size:13px;letter-spacing:0.15em;text-transform:uppercase;cursor:pointer;opacity:0.7}
 .scroll-link:hover{opacity:1;text-decoration:underline}
 
+.version{font-size:12px;letter-spacing:0.1em;color:#888888;flex-shrink:0}
+
 /* ── Sprachschalter oben rechts ────────────────────────────────── */
 #lang-switch{position:absolute;top:14px;right:16px;display:flex}
 #lang-switch button{padding:6px 10px;background:transparent;border:1px solid #cccccc;color:#888888;font-family:inherit;font-size:13px;cursor:pointer}

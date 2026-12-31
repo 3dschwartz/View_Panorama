@@ -2,7 +2,7 @@
 export const DATA_URL = 'https://raw.githubusercontent.com/3dschwartz/View_Panorama_Data/main/';
 
 // yaw = Drehung des Panoramas um die vertikale Achse in Grad (Startansicht).
-// Werte mit dem Tool 'Rotate Panorama' ermitteln und hier eintragen.
+// Standardwert; eine Datei <projekt-id>/<pano-id>.json (Button 'Konfiguration') hat Vorrang.
 export const PROJECTS = [
   {
     id: 'karlshorst',

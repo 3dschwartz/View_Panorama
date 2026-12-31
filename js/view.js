@@ -1,15 +1,20 @@
 import * as THREE from 'three';
 import { $, canvas, camera, sphereMesh, state } from './core.js';
 
+// Konfigurationsdatei je Panorama, relativ zur index.html
+export function configPath(project, pano) {
+  return project && pano ? `${project.id}/${pano.id}.json` : '';
+}
+
 // ── Panorama Yaw (nur vertikale Achse) ───────────────────────────
 // Positiver Wert = Bildinhalt wandert nach rechts.
 export function applyYaw(deg) {
   sphereMesh.rotation.y = -THREE.MathUtils.degToRad(deg);
   $('yaw-slider').value = deg;
   $('yaw-value').textContent = deg.toFixed(1) + '°';
-  $('yaw-code').value = state.activePanoEntry
-    ? `{ id: '${state.activePanoEntry.id}', name: '${state.activePanoEntry.name}', file: '${state.activePanoEntry.file}', yaw: ${deg} }`
-    : `yaw: ${deg}`;
+  const path = configPath(state.activeProject, state.activePanoEntry);
+  $('yaw-path').textContent = path;
+  $('yaw-save').hidden = !path; // eigene Uploads haben keine Konfiguration
 }
 
 // ── Drag & Rotation Controls (Desktop/Touch) ─────────────────────
@@ -23,8 +28,6 @@ const FOV_MIN = 15, FOV_MAX = 100;
 export function setFov(v) {
   camera.fov = THREE.MathUtils.clamp(v, FOV_MIN, FOV_MAX);
   camera.updateProjectionMatrix();
-  $('fov-slider').value = Math.round(camera.fov);
-  $('fov-value').textContent = Math.round(camera.fov) + '°';
 }
 
 const activePointers = new Map();

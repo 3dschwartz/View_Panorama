@@ -1,5 +1,4 @@
-import * as THREE from 'three';
-import { $, isTouch, renderer, scene, camera, state } from './core.js';
+import { $, state } from './core.js';
 import { applyYaw } from './view.js';
 import { t } from './i18n.js';
 
@@ -7,26 +6,18 @@ const loaderEl = $('loader');
 const loaderBackBtn = $('loader-back-btn');
 const uploadScreen = $('upload-screen');
 const overlayEl = $('overlay');
-const escHint = $('esc-hint');
 const startBtn = $('start-btn');
 const newFileBtn = $('new-file-btn');
-const bSlider = $('brightness-slider');
-const bVal = $('brightness-value');
-const fovSlider = $('fov-slider');
-const fovVal = $('fov-value');
-const bgColor = $('bg-color');
-const pauseBtn = $('pause-btn');
 const alignPanel = $('align-panel');
-const alignBtn = $('align-btn');
+const configBtn = $('config-btn');
 const yawSlider = $('yaw-slider');
-const yawCode = $('yaw-code');
 const yawReset = $('yaw-reset');
-const yawCopy = $('yaw-copy');
+const yawSave = $('yaw-save');
 const yawClose = $('yaw-close');
 const panoMenuLeft = $('pano-menu-left');
 
 // ── Rotate-Panorama-Tool ─────────────────────────────────────────
-alignBtn.addEventListener('click', () => {
+configBtn.addEventListener('click', () => {
   hideOverlay();
   state.lon = 0;
   state.lat = 0;
@@ -36,53 +27,56 @@ alignBtn.addEventListener('click', () => {
 yawSlider.addEventListener('input', () => applyYaw(parseFloat(yawSlider.value)));
 yawReset.addEventListener('click', () => applyYaw(state.loadedYaw));
 yawClose.addEventListener('click', () => alignPanel.classList.add('hidden'));
-yawCode.addEventListener('focus', () => yawCode.select());
 
-yawCopy.addEventListener('click', async () => {
-  yawCode.select();
-  try {
-    await navigator.clipboard.writeText(yawCode.value);
-  } catch (err) {
-    document.execCommand('copy');
+// Speichert den Drehwinkel als <pano>.json (Upload nach <projekt>/ im Code-Repo)
+yawSave.addEventListener('click', async () => {
+  const project = state.activeProject, pano = state.activePanoEntry;
+  if (!project || !pano) return;
+  const name = `${pano.id}.json`;
+  const data = { project: project.id, pano: pano.id, yaw: parseFloat(yawSlider.value) };
+  const blob = new Blob([JSON.stringify(data, null, 2) + '\n'], { type: 'application/json' });
+
+  if (window.showSaveFilePicker) { // Chrome/Edge: Zielordner wählbar
+    try {
+      const handle = await window.showSaveFilePicker({
+        id: project.id,
+        suggestedName: name,
+        types: [{ description: 'JSON', accept: { 'application/json': ['.json'] } }]
+      });
+      const writable = await handle.createWritable();
+      await writable.write(blob);
+      await writable.close();
+      confirmSaved();
+      return;
+    } catch (err) {
+      if (err.name === 'AbortError') return; // Dialog abgebrochen
+      console.warn('Save dialog failed, downloading instead:', err);
+    }
   }
-  yawCopy.textContent = t('copied');
-  setTimeout(() => { yawCopy.textContent = t('copy'); }, 1200);
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = name;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  confirmSaved();
 });
+
+function confirmSaved() {
+  yawSave.textContent = t('saved');
+  setTimeout(() => { yawSave.textContent = t('save'); }, 1200);
+}
 
 // ── UI Interactions ──────────────────────────────────────────────
-bSlider.addEventListener('input', () => {
-  const v = parseFloat(bSlider.value);
-  bVal.textContent = v.toFixed(1);
-  renderer.toneMappingExposure = v;
-});
-
-fovSlider.addEventListener('input', () => {
-  const v = parseInt(fovSlider.value);
-  fovVal.textContent = v + '°';
-  camera.fov = v;
-  camera.updateProjectionMatrix();
-});
-
-bgColor.addEventListener('input', () => {
-  scene.background = new THREE.Color(bgColor.value);
-});
-
-function showOverlay() {
+export function showOverlay() {
+  alignPanel.classList.add('hidden');
   overlayEl.classList.remove('hidden');
-  escHint.classList.remove('visible');
 }
 
 function hideOverlay() {
   overlayEl.classList.add('hidden');
-  if (!isTouch) {
-    escHint.classList.add('visible');
-  } else {
-    pauseBtn.style.display = 'block';
-  }
 }
 
 startBtn.addEventListener('click', hideOverlay);
-pauseBtn.addEventListener('click', showOverlay);
 
 window.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') showOverlay();
@@ -100,5 +94,4 @@ export function showStartScreen() {
   overlayEl.classList.add('hidden');
   panoMenuLeft.classList.add('hidden');
   uploadScreen.classList.remove('hidden');
-  escHint.classList.remove('visible');
 }

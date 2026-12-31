@@ -1,9 +1,9 @@
 import * as THREE from 'three';
-import { $, isTouch, sphereMat, state } from './core.js';
+import { $, sphereMat, state } from './core.js';
 import { DATA_URL, PROJECTS } from './config.js';
-import { applyYaw } from './view.js';
+import { applyYaw, configPath } from './view.js';
 import { resetVRView } from './vr.js';
-import { showStartScreen } from './ui.js';
+import { showStartScreen, showOverlay } from './ui.js';
 import { t } from './i18n.js';
 
 const loaderEl = $('loader');
@@ -11,7 +11,6 @@ const loaderBackBtn = $('loader-back-btn');
 const uploadScreen = $('upload-screen');
 const overlayEl = $('overlay');
 const overlayTitle = $('overlay-title');
-const escHint = $('esc-hint');
 const progressBar = $('progress-fill');
 const statusText = $('loader-status');
 const fileInput = $('file-input');
@@ -21,7 +20,7 @@ const panoMenuLeft = $('pano-menu-left');
 const menuProjectTitle = $('menu-project-title');
 const panoLinksContainer = $('pano-links-container');
 
-$('menu-back-to-projects').addEventListener('click', showStartScreen);
+$('menu-esc-btn').addEventListener('click', showOverlay);
 
 // ── Build Projects Selection Grid ─────────────────────────────────
 function buildProjectGrid() {
@@ -49,15 +48,10 @@ function selectProject(project) {
 
 // ── Left Menu Generation ─────────────────────────────────────────
 function updateLeftMenu() {
-  if (!state.activeProject) {
-    panoMenuLeft.classList.add('hidden');
-    return;
-  }
-
-  menuProjectTitle.textContent = state.activeProject.name;
+  menuProjectTitle.textContent = state.activeProject ? state.activeProject.name : t('ownPanorama');
   panoLinksContainer.innerHTML = '';
 
-  state.activeProject.panoramas.forEach((pano) => {
+  state.activeProject?.panoramas.forEach((pano) => {
     const btn = document.createElement('button');
     btn.className = 'pano-link' + (pano.file === state.activePanoFile ? ' active' : '');
     btn.textContent = pano.name;
@@ -68,6 +62,20 @@ function updateLeftMenu() {
   });
 
   panoMenuLeft.classList.remove('hidden');
+}
+
+// Gespeicherter Drehwinkel aus <projekt>/<pano>.json, sonst null
+async function fetchYaw(path) {
+  if (!path) return null;
+  try {
+    const res = await fetch(path, { cache: 'no-cache' });
+    if (!res.ok) return null;
+    const { yaw } = await res.json();
+    return Number.isFinite(yaw) ? yaw : null;
+  } catch (err) {
+    console.warn('Config error:', path, err);
+    return null;
+  }
 }
 
 // ── Image Loading ────────────────────────────────────────────────
@@ -91,16 +99,22 @@ function loadPanorama(url, displayName) {
     : /\.webp$/i.test(url) ? url.replace(/\.webp$/i, '.jpg')
     : null;
 
+  const project = state.activeProject;
+  const entry = project ? project.panoramas.find(p => p.file === url) || null : null;
+  const yawRequest = fetchYaw(configPath(project, entry));
+
   const load = (src, fallback) => textureLoader.load(
     src,
-    (texture) => {
+    async (texture) => {
+      const savedYaw = await yawRequest;
+      if (state.activePanoFile !== url) return; // inzwischen anderes Bild gewählt
       state.panoLoading = false;
       texture.colorSpace = THREE.SRGBColorSpace;
       sphereMat.map = texture;
       sphereMat.needsUpdate = true;
 
-      state.activePanoEntry = state.activeProject ? state.activeProject.panoramas.find(p => p.file === url) || null : null;
-      state.loadedYaw = state.activePanoEntry && state.activePanoEntry.yaw ? state.activePanoEntry.yaw : 0;
+      state.activePanoEntry = entry;
+      state.loadedYaw = savedYaw ?? entry?.yaw ?? 0;
       applyYaw(state.loadedYaw);
       state.lon = 0;
       state.lat = 0;
@@ -110,10 +124,6 @@ function loadPanorama(url, displayName) {
       loaderEl.classList.add('hidden');
       
       updateLeftMenu();
-
-      if (!isTouch) {
-        escHint.classList.add('visible');
-      }
     },
     (xhr) => {
       if (xhr.total > 0) {

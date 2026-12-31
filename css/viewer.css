@@ -74,10 +74,6 @@
 #overlay h2{font-size:13px;font-weight:400;letter-spacing:0.25em;text-transform:uppercase;color:#000000}
 .controls-hint{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;font-size:13px;letter-spacing:0.08em;color:#888888;line-height:1.7;text-transform:uppercase}
 .controls-hint .key{color:#000000;text-align:right}
-.settings-grid{display:grid;grid-template-columns:auto minmax(90px,140px) auto;column-gap:10px;row-gap:10px;align-items:center;width:min(320px,88vw);font-size:13px}
-.settings-grid label{letter-spacing:0.1em;color:#888888;text-transform:uppercase;text-align:left;white-space:nowrap}
-.settings-grid input[type=range]{width:100%;accent-color:#000000;cursor:pointer}
-.settings-grid span{color:#000000;text-align:left;font-size:13px;white-space:nowrap}
 .divider{width:min(320px,88vw);height:1px;background:#dddddd;margin:2px 0}
 .btn-row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:4px}
 .start-btn{padding:10px 32px;background:transparent;border:1px solid #000000;color:#000000;font-size:13px;letter-spacing:0.25em;text-transform:uppercase;cursor:pointer;transition:background 0.2s,color 0.2s}
@@ -88,10 +84,8 @@
 
 #canvas{display:block;position:absolute;inset:0;touch-action:none}
 
-#esc-hint{position:absolute;top:14px;right:16px;font-size:13px;letter-spacing:0.15em;color:#555555;text-transform:uppercase;pointer-events:none;z-index:10;opacity:0;transition:opacity 0.3s ease}
-#esc-hint.visible{opacity:1}
-
-#pause-btn{position:absolute;top:14px;right:16px;z-index:30;display:none;padding:8px 16px;background:rgba(255,255,255,0.85);border:1px solid #bbbbbb;color:#888888;font-size:13px;letter-spacing:0.15em;text-transform:uppercase;cursor:pointer;backdrop-filter:blur(4px)}
+#config-btn{position:absolute;top:14px;right:16px;z-index:30;padding:8px 16px;background:rgba(255,255,255,0.85);border:1px solid #bbbbbb;color:#555555;font-family:inherit;font-size:13px;letter-spacing:0.15em;text-transform:uppercase;cursor:pointer;backdrop-filter:blur(4px)}
+#config-btn:hover{color:#000000;border-color:#000000}
 
 /* ── Panorama Rotation Tool (vertical axis only) ───────────────── */
 #align-panel{position:absolute;left:50%;bottom:56px;transform:translateX(-50%);z-index:46;width:min(380px,92%);padding:14px 16px;background:rgba(255,255,255,0.92);border:1px solid #bbbbbb;backdrop-filter:blur(4px);display:flex;flex-direction:column;gap:10px}
@@ -100,7 +94,8 @@
 .align-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .align-row input[type=range]{flex:1;accent-color:#000000;cursor:pointer}
 #yaw-value{min-width:56px;text-align:right;color:#000000}
-#yaw-code{width:100%;border:1px solid #cccccc;background:#ffffff;color:#000000;font-family:monospace;font-size:12px;padding:6px}
+#yaw-path{text-transform:none;font-family:monospace}
+#yaw-save[hidden]{display:none}
 
 /* VR Button Integration */
 #VRButton {
